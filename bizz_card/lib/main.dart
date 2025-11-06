@@ -44,9 +44,8 @@ class BizzCard extends StatelessWidget {
               // Profile Image
               const CircleAvatar(
                 radius: 60,
-                backgroundImage: NetworkImage(
-                  'https://i.pravatar.cc/150?img=3', // You can replace this with your image URL or AssetImage
-                ),
+                backgroundImage: AssetImage('assets/images/profile.jpg'),
+                
               ),
               const SizedBox(height: 20),
 
