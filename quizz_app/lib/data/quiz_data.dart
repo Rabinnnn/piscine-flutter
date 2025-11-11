@@ -4,7 +4,7 @@ import '../models/question.dart';
 List<Category> quizCategories = [
   Category(
     'History',
-    'assets/history.jpg',
+    'assets/images/history.jpeg',
     [
       Question('World War II ended in 1945.', true),
       Question('The Great Wall of China was built in the 20th century.', false),
@@ -20,7 +20,7 @@ List<Category> quizCategories = [
   ),
   Category(
     'Culture',
-    'assets/culture.jpg',
+    'assets/images/culture.jpeg',
     [
       Question('The Mona Lisa was painted by Leonardo da Vinci.', true),
       Question('Sushi originated in Korea.', false),
@@ -36,7 +36,7 @@ List<Category> quizCategories = [
   ),
   Category(
     'Math',
-    'assets/math.jpg',
+    'assets/images/math.jpeg',
     [
       Question('Pi is approximately equal to 3.14.', true),
       Question('Zero is an even number.', true),
@@ -52,7 +52,7 @@ List<Category> quizCategories = [
   ),
   Category(
     'Geography',
-    'assets/geography.jpg',
+    'assets/images/geography.jpeg',
     [
       Question('The Amazon River is in Africa.', false),
       Question('Mount Everest is the tallest mountain in the world.', true),
@@ -68,7 +68,7 @@ List<Category> quizCategories = [
   ),
   Category(
     'Science',
-    'assets/science.jpg',
+    'assets/images/science.jpeg',
     [
       Question('Water boils at 100°C at sea level.', true),
       Question('Humans have three hearts.', false),
