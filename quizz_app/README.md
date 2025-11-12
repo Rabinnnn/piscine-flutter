@@ -1,3 +1,77 @@
-## Instructions
+# Quizz app
+Quiz app is a fully functional, stateful mobile quiz application built with Flutter. It allows users to test their knowledge by selecting a category and answering a series of True or False questions. The application uses only standard Dart and Flutter packages.
 
- You need to develop a fully functional stateful Quizz app in Flutter that allows users to select a category and answer true or false questions related to the selected category. ## Features: The app needs to feature at least 5 different categories that the users can select from the main page, i.e, history, culture, math, geography, etc. The app needs to feature at least 10 questions to each quizz, so you need to make sure each category has at least 10 questions as well. Appropriate name and images must be added to all the selected categories. (follow the examples bellow) Upon selecting a category, the app needs to display the corresponding image to that category, along with the question and true/false buttons. After the user answers the question, the app needs to display whether the answer was correct or incorrect. At the end of the quiz, the user must be presented with a view of the score he got and a button to go back to the main page. Here is a breakdown of the must-have features: ## Categories page The Categories page needs to feature a grid list view of categories with the appropriate images and names. The app will have models for Question and Categories, as shown below: //models/Question.dart class Question { String question; bool answer; Question(this.question, this.answer); } //models/Category.dart class Category { String name; String imageUrl; List<Question> questions; Category(this.name, this.imageUrl, this.questions); } ## Detailed View After selecting a category, the app will navigate to a second route called DetailedView. Here, the corresponding image and question related to the selected category will be displayed, along with true/false buttons that allow the user to answer the question. When answering the question, the app needs to display whether the answer was correct or incorrect. For example you can change the color of the button or the background, so that the user knows which answer is right or wrong. ## Score View After the user completes the quiz, they should be presented with a score view, which shows their overall score which is the number of correct and incorrect answers. The score view should have a button that allows the user to return to the main page and start a new quiz. Note: only standard Dart package, package:flutter are allowed. You are free to apply any styling of your choice to the app. ## Bonus Add specific images related to each question. Add a timer to each question, and if the user doesn't answer within the time limit, the app moves on to the next question automatically. Add difficulty Levels that allow users to choose between easy, medium, and hard difficulty levels for each category. The questions displayed should be relevant to the chosen difficulty level. Leaderboard, create a leaderboard that displays the top scores achieved by different users of the app. Shuffle the questions within each category so that the order of the questions is different each time the user plays the game. BE SURE TO PROVIDE THE CODE IN A MODULARIZED MANNER INSTEAD OF 1 LONG FILE.
+## Features
+- Diverse Categories: Users can select from five different quiz categories (e.g., History, Culture, Math, Geography, etc.).
+
+- Comprehensive Quizzes: Each category features a minimum of 10 unique True or False questions.
+
+- Intuitive Category Selection: The main screen displays categories in a grid list with appropriate names and images.
+
+- Question View: Upon selection, the quiz starts, showing the category image, the current question, and "True" and "False" buttons.
+
+- Instant Feedback: After answering, the app provides immediate visual feedback (e.g., changing button color) to indicate if the answer was correct or incorrect.
+
+- Score Summary: At the end of the 10 questions, the user is presented with a Score View detailing the number of correct and incorrect answers.
+
+- Easy Navigation: A button on the Score View allows the user to easily return to the Categories page to start a new quiz.
+
+## Project Structure and Data Models
+The app's data structure is built around two core models: Question and Category.
+
+1. Models
+The models are defined as follows:
+
+- models/Question.dart
+
+```bash
+class Question {
+  String question; // The text of the question
+  bool answer;     // The correct answer (true or false)
+
+  Question(this.question, this.answer);
+}
+```
+- models/Category.dart
+
+```bash
+class Category {
+  String name;           // Display name of the category (e.g., "History")
+  String imageUrl;       // URL or local asset path for the category image
+  List<Question> questions; // List of Question objects for this category
+
+  Category(this.name, this.imageUrl, this.questions);
+}
+```
+2. Views and Routing
+The application utilizes simple routing between three main screens:
+
+- Categories Page (Main Route): Displays the grid of available categories.
+
+- Detailed View (Second Route): The core quiz interface, displaying the current question, image, and T/F buttons. This is a stateful widget to manage the current question index, score, and immediate feedback.
+
+- Score View (Third Route): Displays the final results and a button to return to the Categories Page.
+
+## Key Technical Implementations
+State Management: The quiz logic (tracking the current question, updating the score, and managing user feedback) is handled using StatefulWidget logic within the DetailedView.
+
+1. UI Components:
+
+- The Categories Page uses a GridView.builder to display the categories efficiently.
+
+- The quiz buttons and feedback mechanisms are implemented using standard Flutter widgets (ElevatedButton, Container, etc.).
+
+- Navigation: The app uses Flutter's standard Navigator for routing between the main screens.
+
+## Bonus Features (Planned Enhancements)
+The following features are available for future implementation to enhance the user experience:
+
+- Question-Specific Images: Display a unique, relevant image for each question to provide visual context.
+
+- Question Timer: Implement a timer for each question. If the user fails to answer within the time limit, the quiz automatically moves to the next question.
+
+- Difficulty Levels: Introduce a mechanism to select between Easy, Medium, and Hard difficulty levels, with corresponding question sets for each.
+
+- Leaderboard: Create a persistent leaderboard to track and display the top scores among users.
+
+- Question Shuffling: Implement logic to randomly shuffle the question order within a category for increased replayability.
