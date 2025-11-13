@@ -8,6 +8,8 @@ import '../models/movie.dart';
 class MovieService {
 static Future<List<Movie>> loadMovies() async {
 final jsonString = await rootBundle.loadString('assets/movies.json');
+// print('Loaded JSON: ${jsonString.length} characters');
+
 final data = json.decode(jsonString) as List<dynamic>;
 final movies = data.map((e) => Movie.fromJson(e as Map<String, dynamic>)).toList();
 // sort by descending rating
