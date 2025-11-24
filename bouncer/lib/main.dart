@@ -1,19 +1,19 @@
+import '../screens/game_screen.dart';
 import 'package:flutter/material.dart';
-import 'game/game_page.dart';
 
-void main() {
-  runApp(const MyGameApp());
-}
+void main() => runApp(const MyApp());
 
-class MyGameApp extends StatelessWidget {
-  const MyGameApp({super.key});
+class MyApp extends StatelessWidget{
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        brightness: Brightness.dark,
+      ),
+      home:const GameScreen(),
       debugShowCheckedModeBanner: false,
-      title: 'Accelerometer Breakout',
-      home: const GamePage(),
     );
   }
 }
